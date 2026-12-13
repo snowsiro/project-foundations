@@ -1,6 +1,6 @@
 # Design rules (core, every project)
 
-Write these into `DESIGN.md` (values) and `docs/rules/screens.md` (how to work on screens), adjusted to
+Write these into `DESIGN.md` (values) and the rules folder's `screens.md` (how to work on screens), adjusted to
 the brand. Each line carries its reason; keep the reason when you copy it.
 
 ## Colour

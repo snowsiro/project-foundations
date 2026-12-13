@@ -14,7 +14,8 @@ into the files every later AI session reads:
 
 - `AGENTS.md`: the project, the people who approve things, the stack, and the rules that always apply
 - `DESIGN.md`: colour tokens with checked contrast, type, icons, motion, layout
-- `docs/rules/*.md`: rules split by area (screens, server, database, tests…), read only when that area is touched
+- rule files, one per area (screens, server, database, tests) and one per pack (languages, payments…), each read only when its files are touched: in `.claude/rules/` for Claude Code, `docs/rules/` otherwise
+- for Claude Code: `.claude/settings.json` and hooks that keep secret files unreadable, check syntax after each edit, and refuse force-push or pushing to main
 - `docs/prd/0001-….md`: the first feature's plan, with open questions instead of guesses
 - a pull-request template, an `open-items.md` decision log, and settings that keep secrets out of reach
 
@@ -85,6 +86,7 @@ skills/project-foundations/
   references/           core rules: design, security & privacy, data, workflow, stack comparison
   references/packs/     rules added only when they apply
   templates/            AGENTS.md, DESIGN.md, PRD, PR template, open items, rule file
+  templates/claude/     Claude Code settings and hooks (session setup, syntax check, command guard)
 examples/               output for two sample ideas
 ```
 

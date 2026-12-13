@@ -30,10 +30,10 @@ deploy for site, app and API. Not Firebase, not a separate Node server.
 ## Read before you change
 | When you touch | Read first |
 |---|---|
-| `app/**`, `site/**`, `*.css`, `*.html` | `docs/rules/screens.md` and `DESIGN.md` |
-| `server/src/**` | `docs/rules/server.md` |
-| `server/schema.sql`, `server/migrations/**` | `docs/rules/database.md` |
-| `server/src/payments/**` | `docs/rules/payments.md` |
+| `app/**`, `site/**`, `*.css`, `*.html` | `.claude/rules/screens.md` and `DESIGN.md` |
+| `server/src/**` | `.claude/rules/server.md` |
+| `server/schema.sql`, `server/migrations/**` | `.claude/rules/database.md` |
+| `server/src/payments/**` | `.claude/rules/payments.md` |
 
 Decisions and open questions: `open-items.md`. Feature plans: `docs/prd/`.
 

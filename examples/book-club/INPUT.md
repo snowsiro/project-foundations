@@ -33,4 +33,6 @@ Note what the skill did with the colour: a bright green (`#16a34a`) is only 3.3:
 Files produced: [`AGENTS.md`](AGENTS.md), [`DESIGN.md`](DESIGN.md), [`docs/rules/`](docs/rules/),
 [`docs/prd/0001-meeting-signup.md`](docs/prd/0001-meeting-signup.md), [`FACTS.md`](FACTS.md),
 [`open-items.md`](open-items.md). For length, `screens.md` and `database.md` are left out of
-`docs/rules/`; the yoga example shows what they look like.
+`docs/rules/`; the yoga example shows what they look like. Rules live in `docs/rules/` (not
+`.claude/rules/`) and there is no `.claude/` folder, because the person uses Codex. The two pack files
+are `recommendations.md` and `ai-media.md` (posters).

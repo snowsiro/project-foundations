@@ -22,6 +22,8 @@
 | Which AI tool? | Claude Code |
 
 Files produced: [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`DESIGN.md`](DESIGN.md),
-[`docs/rules/`](docs/rules/), [`docs/prd/0001-class-booking.md`](docs/prd/0001-class-booking.md),
-[`open-items.md`](open-items.md). For length, this example shows two of the four rule files that
-`AGENTS.md` lists (`server.md` and `payments.md` are left out).
+[`.claude/rules/`](.claude/rules/) (one file per area and per pack: screens, database, payments),
+[`.claude/settings.json`](.claude/settings.json) and [`.claude/hooks/`](.claude/hooks/),
+[`docs/prd/0001-class-booking.md`](docs/prd/0001-class-booking.md), [`open-items.md`](open-items.md).
+Rules live only in `.claude/rules/` because the person uses Claude Code. For length, `server.md` is
+left out.

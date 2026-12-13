@@ -1,6 +1,6 @@
 # Data and migrations (core, every project with a database)
 
-Write these into `docs/rules/database.md`, covering the schema and migration paths.
+Write these into the rules folder's `database.md`, covering the schema and migration paths.
 
 - **Two files change together:** `schema.sql` (creates a new, empty database: tests, local dev) and `migrations/NNNN_name.sql` (changes the live database once). *Why: tests run on the schema; production runs on migrations. If only one changes, tests pass and production breaks.*
 - A test checks that every table, column and index a migration creates also exists in `schema.sql`.

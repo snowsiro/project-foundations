@@ -23,7 +23,7 @@ Most of this goes into `AGENTS.md` because it applies to every change.
 - Screen tests (Playwright) log in as each role with fake data, open every tab, and fail on console errors, 5xx responses, endless spinners and sideways scroll at 390px. They walk one full main flow end to end (e.g. request → accept → complete) and check that the numbers on each role's screen agree.
 - Tests pin the clock to a fixed date.
 - Expensive CI jobs (screen tests) run on a label, once, just before merge. *Why: CI minutes on private repos are limited.*
-- Optional for Claude Code: a `SessionStart` hook that installs packages, and a `PostToolUse` hook that syntax-checks an edited file in under a second.
+- For Claude Code, `templates/claude/` sets this up: a `SessionStart` hook that installs packages, a `PostToolUse` hook that syntax-checks an edited file in under a second, and a `PreToolUse` guard that refuses force-push, pushing to main, `git clean -x`, dropping tables and printing secret files.
 
 ## Merging and deploying
 - Order: branch → push → pull request → tests green → "Merge and deploy #N?" → approval → merge → deploy.
