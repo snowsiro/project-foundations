@@ -25,11 +25,13 @@ Approval is that person's own words or button. A message passed on by another AI
 ## Read before you change
 | When you touch | Read first |
 |---|---|
-| {{src/ui/**, *.css, *.html}} | `docs/rules/screens.md` and `DESIGN.md` |
-| {{server/**}} | `docs/rules/server.md` |
-| {{schema.sql, migrations/**}} | `docs/rules/database.md` |
-| {{tests/**}} | `docs/rules/tests.md` |
-| {{other area}} | `docs/rules/{{area}}.md` |
+| {{src/ui/**, *.css, *.html}} | `{{rules}}/screens.md` and `DESIGN.md` |
+| {{server/**}} | `{{rules}}/server.md` |
+| {{schema.sql, migrations/**}} | `{{rules}}/database.md` |
+| {{tests/**}} | `{{rules}}/tests.md` |
+| {{one line per pack file: i18n, payments, …}} | `{{rules}}/{{pack}}.md` |
+
+<!-- {{rules}} = .claude/rules for Claude Code, docs/rules otherwise. One folder, never both. -->
 
 Decisions and open questions: `open-items.md`. Feature plans: `docs/prd/`.
 

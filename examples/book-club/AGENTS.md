@@ -30,7 +30,7 @@
 |---|---|
 | `site/**`, `admin/**`, `*.css` | `docs/rules/screens.md`, `DESIGN.md` |
 | 책 추천, 책 정보 | `docs/rules/recommendations.md`, `FACTS.md` |
-| 포스터 만들기(엣지 함수, 프롬프트, 기준판) | `docs/rules/posters.md` |
+| 포스터 만들기(엣지 함수, 프롬프트, 기준판) | `docs/rules/ai-media.md` |
 | `supabase/migrations/**` | `docs/rules/database.md` |
 
 결정·열린 질문: `open-items.md`. 기능 계획: `docs/prd/`.

@@ -21,12 +21,12 @@ gets dropped by the next session.
 | `AGENTS.md` | The project in five lines, the people, the stack, the rules that always apply, where the other rules live |
 | `CLAUDE.md` | One line: `@AGENTS.md` (Claude Code reads this name; other tools read AGENTS.md) |
 | `DESIGN.md` | Colour tokens, type, icons, motion, layout, and a "not yet aligned" list |
-| `docs/rules/*.md` | Rules split by area (screens, server, database, tests, payments…). Each starts with the paths it covers |
-| `.claude/rules/*.md` | Only if the person uses Claude Code: the same files with `paths:` front matter so they load when a matching file is touched |
+| Rule files, one per area | Rules split by area (screens, server, database, tests) and one per pack you picked (languages, payments…). Each starts with `paths:` front matter naming the files it covers. They live in **one** folder: `.claude/rules/` if the person uses Claude Code (it loads a rule file only when a matching file is touched), otherwise `docs/rules/` |
 | `docs/prd/0001-<first-feature>.md` | The first feature's PRD, from the template |
 | `.github/pull_request_template.md` | What changed, how it was tested, can it be undone |
 | `open-items.md` | Decisions and open questions. Done items get ✅, never deleted |
-| `.gitignore` additions and tool settings | Secret files ignored and unreadable by the AI (see `references/security-privacy.md`) |
+| `.gitignore` additions | Secret files (`.env`, `.dev.vars`) ignored; a `.env.example` with names only |
+| `.claude/settings.json` + `.claude/hooks/` | Only for Claude Code, from `templates/claude/`: secret files unreadable, installs on session start, a syntax check after each edit, a guard that refuses force-push, pushes to main and printing secrets |
 
 You do not write app code, create databases or accounts, deploy, or set secrets. That comes after
 the person approves the PRD.
@@ -86,9 +86,28 @@ Use the templates in `templates/`. Fill every `{{placeholder}}`; delete template
 rather than leaving them empty. Rules to follow while writing:
 - **Write in the person's language** (the templates are English; translate them).
 - **One rule, one reason.** `- No emoji as icons: they render differently on every phone and can't be coloured.`
-- **Split by area.** `AGENTS.md` holds only rules that apply to every change. Screen rules go to
-  `docs/rules/screens.md`, database rules to `docs/rules/database.md`, and so on. Each rule file starts
-  with the paths it covers, and `AGENTS.md` lists them: "Before you touch `src/ui/**`, read `docs/rules/screens.md`".
+- **Split by area, one folder.** `AGENTS.md` holds only rules that apply to every change. Everything
+  else goes into rule files in the rules folder (`.claude/rules/` for Claude Code, else `docs/rules/`),
+  never in both: a copy in two places is the copy that doesn't get updated. Each rule file starts with
+  the paths it covers, and `AGENTS.md` lists them: "Before you touch `src/ui/**`, read `<rules>/screens.md`".
+  Which file gets what:
+
+  | Rule file | Comes from | Covers (adjust to the project) |
+  |---|---|---|
+  | `screens.md` | `design.md` + the screen rules of `ops-app` / `consumer` | UI code, HTML, CSS |
+  | `server.md` | the web part of `security-privacy.md` | server code, functions |
+  | `database.md` | `data.md` | schema, migrations |
+  | `tests.md` | the tests part of `workflow.md` | test folders |
+  | `i18n.md` | `packs/i18n.md` | translation files, pages with text |
+  | `payments.md` | `packs/payments.md` | payment code, webhooks |
+  | `recommendations.md` | `packs/recommendations.md` | ranking code, product or content data |
+  | `sensitive-data.md` | `packs/sensitive-data.md` | code that reads or stores those fields |
+  | `ai-media.md` | `packs/ai-media.md` | generation code, prompts, reference art |
+
+  Skip a file whose area doesn't exist yet; the rest of `ops-app` and `consumer` (roles, devices,
+  confirmations) goes into `AGENTS.md`.
+- **Claude Code extras.** Copy `templates/claude/` to `.claude/`, fill its `{{placeholders}}` (package
+  folders, which files to syntax-check, the project's own forbidden commands), and make the hooks executable.
 - **Same rule, same words.** When a rule appears in two files, copy it exactly. When it changes later,
   change it everywhere and rewrite the old line; don't append a second version below it.
 - **Concrete values, not adjectives.** `4.5:1 contrast`, `12px minimum`, `0.15s`, not "accessible" or "fast".
@@ -100,7 +119,8 @@ rather than leaving them empty. Rules to follow while writing:
 - Every rule has a reason.
 - No secret values, real customer data or real people's details in any file (names of secrets are fine).
 - Every placeholder is filled or its line removed.
-- Each rule file is listed in `AGENTS.md` with the paths it covers.
+- Each rule file is listed in `AGENTS.md` with the paths it covers, and lives in one folder only.
+- Each pack you picked has its rule file (or its rules are in `AGENTS.md`).
 - The PRD's open questions list everything you didn't know.
 - Contrast of every colour pair in `DESIGN.md` is checked (text 4.5:1, large text and icons 3:1). Compute it; don't eyeball it.
 

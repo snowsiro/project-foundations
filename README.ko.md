@@ -14,7 +14,8 @@ AI 코딩 도구(Claude Code, Codex, Cursor, Gemini CLI 등 `SKILL.md`를 읽는
 
 - `AGENTS.md`: 프로젝트 소개, 승인하는 사람, 기술 스택, 늘 지킬 규칙
 - `DESIGN.md`: 대비를 계산해 둔 색, 글자, 아이콘, 움직임, 배치
-- `docs/rules/*.md`: 화면·서버·DB·시험별로 나눈 규칙. 그 부분을 고칠 때만 읽혀요
+- 분야별(화면·서버·DB·시험), 묶음별(다국어·결제 등) 규칙 파일. 그 파일을 고칠 때만 읽혀요. Claude Code면 `.claude/rules/`, 아니면 `docs/rules/` 한 곳에만
+- Claude Code용 `.claude/settings.json`과 훅: 비밀 파일 못 읽게, 고칠 때마다 문법 검사, force push·main 직접 push 막기
 - `docs/prd/0001-….md`: 첫 기능 계획서. 모르는 건 지어내지 않고 질문으로 남겨요
 - PR 틀, 결정 기록(`open-items.md`), 비밀값을 AI가 못 읽게 하는 설정
 
