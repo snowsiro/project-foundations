@@ -1,0 +1,21 @@
+# Runs the tests on every pull request. Goes to .github/workflows/test.yml
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4 # another language: its own setup action
+        with:
+          node-version: 22
+      - run: {{install command, for example npm ci}}
+      - run: {{test command, for example npm test}}

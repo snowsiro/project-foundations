@@ -1,3 +1,4 @@
+<!-- For the assistant setting this up: delete the lines for rules the person dropped and areas the project doesn't have. Then delete this comment. -->
 ## What
 
 <!-- What changed and why, in a few lines. Link the PRD or issue. -->
@@ -18,4 +19,5 @@
 - [ ] Help text and docs updated (or not needed)
 - [ ] No secret values, real customer data or private links
 - [ ] Database change: `schema.sql` and a new migration, additive only
+- [ ] {{strict: Approved by {{name}} (their own approval on this pull request)}}
 - [ ] Screens: variables only, contrast checked, no sideways scroll at 320px

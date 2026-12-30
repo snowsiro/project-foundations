@@ -13,7 +13,6 @@ paths:
      Keep each rule to one line plus its reason. Copy shared rules word for word. -->
 
 - {{Rule.}} *Why: {{reason}}.*
-- {{Rule.}} *Why: {{reason}}.*
 
 ## Checks
 - {{The test or command that enforces these rules, if any.}}

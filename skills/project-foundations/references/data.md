@@ -10,7 +10,7 @@ Write these into the rules folder's `database.md`, covering the schema and migra
 - **A migration that reached production is never edited or renamed.** Fix it with a new number. *Why: the migrations table matches by file name.*
 - Migrations run only from the deploy script, never by hand against production.
 - Record a restore point before migrating production; restoring is a human decision because it also erases newer data.
-- Every record that matters carries `created_at`; things that change carry `updated_at`; things that get "deleted" by users usually carry `deleted_at` instead.
+- Every record that matters carries `created_at`; things that change carry `updated_at`; things that get "deleted" by users usually carry `deleted_at` instead. Personal data is the exception in the end: when its retention period is over or the account is deleted, it is really erased.
 - Store the *kind* of a thing from day one (`bookings.type = 'pt' | 'group' | 'trial'`), even if there is only one kind now. *Why: adding a second kind later is then a value, not a migration.*
 - Money is stored as integer minor units (cents) with a currency code, never as floats.
 - Times are stored in UTC; the venue's or user's time zone is stored separately and applied on display. Tests pin "now" to a fixed time so dates don't drift.

@@ -1,18 +1,18 @@
 # Design rules (core, every project)
 
-Write these into `DESIGN.md` (values) and the rules folder's `screens.md` (how to work on screens), adjusted to
+These are defaults: what the person dropped or changed (`choices.md`) wins. Write the rest into `DESIGN.md` (values) and the rules folder's `screens.md` (how to work on screens), adjusted to
 the brand. Each line carries its reason; keep the reason when you copy it.
 
 ## Colour
 - **Colours only through CSS variables** (`--bg`, `--surface`, `--text`, `--muted`, `--border`, `--primary`, plus status colours). No colour literals in screen code. *Why: a second shade of the same grey appears within a week otherwise, and dark mode becomes impossible.*
 - **A meaning has one token.** Success, warning and danger each get one token, used everywhere. *Why: the same state in two colours reads as two states.*
 - **Separate "text" and "fill" tokens for the brand and danger colours.** `--primary` is for text, icons and lines; `--primary-fill` is the deeper shade that white text sits on. *Why: a colour light enough to read as text on a dark background is too light to carry white text (about 3:1).*
-- **Contrast: text 4.5:1, large text (24px, or 18.66px bold) and icons and borders 3:1.** Compute it for every pair in `DESIGN.md` and write the ratio next to it. *Why: brand oranges, golds and greys usually fail on white, and nobody notices until a customer can't read the button.*
-- A bright brand colour (gold, orange, yellow) is a background only, with dark text on it. Write that rule beside the token.
+- **Contrast: text 4.5:1, large text (24px, or 18.66px bold), icons and the outline of inputs 3:1.** Lines that only decorate (`--border`) may be lighter; what shows where to tap or type uses `--border-strong`. Compute it for every pair in `DESIGN.md` and write the ratio next to it. *Why: brand oranges, golds and greys usually fail on white, and nobody notices until a customer can't read the button.*
+- A bright brand colour (gold, orange, yellow) is a background only, with dark text on it: set `--on-primary` to the dark colour. Write that rule beside the token.
 - Colours a user or admin picks (a category colour, a theme) never go straight into text: compute dark or light text for it, or mix it toward white/black until it reaches 4.5:1. *Why: someone will pick light yellow.*
 - Text over photos sits on a dark layer of at least 60% opacity. *Why: the photo will one day be bright.*
 - Fade a row with a muted colour, not `opacity`. *Why: opacity also fades the contrast of the text below the minimum.*
-- The browser's own controls follow the mode: set `color-scheme: dark` in dark mode. *Why: otherwise date pickers and scrollbars stay white on a dark page.*
+- The browser's own controls follow the mode: set `color-scheme: dark` in dark mode. A project with one mode only keeps one colour column and sets that mode. *Why: otherwise date pickers and scrollbars stay white on a dark page.*
 - `theme-color` (the phone's status bar) equals the page background.
 
 ## Type
@@ -34,6 +34,7 @@ the brand. Each line carries its reason; keep the reason when you copy it.
 - Animate only `transform` and `opacity`, never `width`, `height`, `top` or `margin`.
 - **The more often a thing is used, the less it moves.** A modal opened 50 times an hour opens without animation.
 - **A hover that moves is for a mouse:** wrap `:hover { transform: … }` in `@media (hover: hover) and (pointer: fine)`. *Why: touch screens keep `:hover` after a tap, so a card stays lifted on a tablet.* Colour-only hovers may stay outside.
+- **Nothing flashes more than three times a second.** *Why: it can trigger seizures.*
 - Every stylesheet has the reduced-motion block; under it, fades stay and movement and loops go:
   ```css
   @media (prefers-reduced-motion: reduce) {
