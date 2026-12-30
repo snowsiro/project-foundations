@@ -30,8 +30,18 @@ for (const [what, example, change, expected] of [
   ["a secret value", "recipe-box", (d) => appendFileSync(join(d, "open-items.md"), "\nsk-abcdefghijklmnopqrstuvwxyz\n"), /secret/],
   ["an unreadable colour", "book-club", edit("DESIGN.md", "| `--primary` | `#15803d`", "| `--primary` | `#16a34a`"), /--primary on --bg: 3\.16:1/],
   ["a missing setup section", "recipe-box", edit("AGENTS.md", "## My setup", "Setup"), /My setup/],
+  ["an input outline nobody can see", "yoga-studio", edit("DESIGN.md", "`#8a847e`", "`#d6d3d1`"), /--border-strong on --bg/],
 ]) test(`caught: ${what}`, () => { const r = broken(example, change); assert.equal(r.ok, false); assert.match(r.out, expected); });
 
+test("a project that keeps its rules in CLAUDE.md passes, and so do an unnamed owner and dark text on a bright brand", () => {
+  const r = broken("recipe-box", (d) => {
+    const main = readFileSync(join(d, "AGENTS.md"), "utf8");
+    writeFileSync(join(d, "CLAUDE.md"), main + "\n## People\n- **Owner** (name still to add): approves.\n");
+    rmSync(join(d, "AGENTS.md"));
+    edit("DESIGN.md", "| `--primary-fill` | `#9a3412`", "| `--on-primary` | `#1a1a1a` | text on it | |\n| `--primary-fill` | `#ffc53d`")(d);
+  });
+  assert.ok(r.ok, r.out);
+});
 test("SKILL.md front matter fits the Agent Skills limits, and every file it names exists", () => {
   const md = readFileSync(join(skill, "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
   const field = (n) => md.match(new RegExp(`^${n}: (.*)$`, "m"))[1];

@@ -102,7 +102,7 @@ skills/project-foundations/
   references/choices.md 세기, 빼거나 바꿀 수 있는 규칙, 나중에 설정 바꾸기
   references/           공통 규칙: 디자인, 보안·개인정보, 데이터, 일하는 방식, 스택 비교
   references/packs/     필요할 때만 더하는 규칙
-  templates/            AGENTS.md, DESIGN.md, 계획서, PR 틀, 결정 기록, 규칙 파일, Claude Code 설정과 훅
+  templates/            AGENTS.md, DESIGN.md, 계획서, PR 틀, 결정 기록, 규칙 파일, 시험 자동 실행, Claude Code 설정과 훅
   scripts/              만든 파일 검사: 이유, 빠진 파일, 비밀값, 색 대비
 examples/               세 아이디어의 결과
 tests/                  npm test: 훅, 검사, 예시 시험

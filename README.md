@@ -102,7 +102,7 @@ skills/project-foundations/
   references/choices.md levels, the rules you can drop or change, changing your setup later
   references/           core rules: design, security & privacy, data, workflow, stack comparison
   references/packs/     rules added only when they apply
-  templates/            AGENTS.md, DESIGN.md, PRD, PR template, open items, rule file
+  templates/            AGENTS.md, DESIGN.md, PRD, PR template, open items, rule file, test workflow
   templates/claude/     Claude Code settings and hooks (session setup, syntax check, command guard)
   scripts/              checks the written files: reasons, missing files, secrets, colour contrast
 examples/               output for three sample ideas

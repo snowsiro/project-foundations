@@ -19,7 +19,7 @@ Most of this goes into `AGENTS.md` because it applies to every change. This is t
 - Read big files in parts (search, then read nearby lines). Run only the tests that cover the change while working; the full suite before merge.
 
 ## Tests
-- Every project has one test command, documented in `AGENTS.md`, and CI runs it on every pull request.
+- Every project has one test command, documented in `AGENTS.md`, and GitHub runs it on every pull request (`templates/test.yml`).
 - A bug fix starts with a test that reproduces it.
 - Screen tests (Playwright) log in as each role with fake data, open every tab, and fail on console errors, 5xx responses, endless spinners and sideways scroll at 390px. They walk one full main flow end to end (e.g. request → accept → complete) and check that the numbers on each role's screen agree.
 - Tests pin the clock to a fixed date.

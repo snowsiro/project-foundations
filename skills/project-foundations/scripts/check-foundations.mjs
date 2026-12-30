@@ -18,7 +18,8 @@ function walk(dir) {
 }
 
 const RULE_FOLDERS = [".claude/rules", "docs/rules"];
-const agents = read("AGENTS.md");
+const MAIN = read("AGENTS.md") === null && read("CLAUDE.md") !== null ? "CLAUDE.md" : "AGENTS.md";
+const agents = read(MAIN);
 const design = read("DESIGN.md");
 const ruleFiles = RULE_FOLDERS.flatMap((d) => walk(join(root, d))).filter((f) => f.endsWith(".md"));
 const ours = ["AGENTS.md", "CLAUDE.md", "DESIGN.md", "FACTS.md", "open-items.md", ".env.example", ".github/pull_request_template.md",
@@ -31,26 +32,27 @@ for (const f of ours) read(f).split("\n").forEach((text, i) => {
   if (SECRETS.test(text)) report(f, i + 1, "looks like a secret value: remove it and replace the secret");
 });
 
-// 2. AGENTS.md: the setup is recorded, every rule has its reason, every rule file is listed and exists.
+// 2. AGENTS.md (or a CLAUDE.md that holds the rules itself): the setup is recorded, every rule has its reason, every rule file is listed and exists.
 if (agents === null) report("AGENTS.md", 0, "missing");
 else {
   const lines = agents.split("\n");
-  const setup = (agents.split(/^## /m)[1] ?? "").split("\n").filter((l) => l.startsWith("- "));
-  if (setup.length < 4) report("AGENTS.md", 0, 'the first section must be "My setup", with what the person chose (references/choices.md)');
-  if (lines.length > 170) report("AGENTS.md", 0, `${lines.length} lines: move detail into rule files (about 150 is the limit)`);
+  // "My setup" is a section of "- Name: value" lines; its heading can be in any language.
+  const hasSetup = agents.split(/^## /m).slice(1).some((s) => s.split("\n").filter((l) => /^- [^*`\s][^:：]{0,40}[:：]\s*\S/.test(l)).length >= 4);
+  if (!hasSetup) report(MAIN, 0, 'no "My setup" section with what the person chose (references/choices.md)');
+  if (lines.length > 170) report(MAIN, 0, `${lines.length} lines: move detail into rule files (about 150 is the limit)`);
   // A reason is the italic ending of a rule: *Why: …*. The word before the colon can be in any language.
   const REASON = /\*[^*:：]{1,30}[:：]\s?[^*]{4,}\*\s*$/;
   const bullets = [];
   let bullet = null;
   lines.forEach((text, i) => {
     // Rules start with a bold sentence. "- **Name**: role" is the people list, not a rule.
-    if (/^- \*\*/.test(text) && !/^- \*\*[^*]+\*\*\s*[:：]/.test(text)) bullets.push((bullet = { line: i + 1, text }));
+    if (/^- \*\*/.test(text) && !/^- \*\*[^*]+\*\*\s*(\([^)]*\)\s*)?[:：]/.test(text)) bullets.push((bullet = { line: i + 1, text }));
     else if (bullet && /^\s{2,}\S/.test(text)) bullet.text += " " + text.trim();
     else bullet = null;
   });
-  for (const b of bullets) if (!REASON.test(b.text.trim())) report("AGENTS.md", b.line, "rule without a reason at its end: *Why: …*");
-  for (const f of ruleFiles) if (!agents.includes(f)) report("AGENTS.md", 0, `doesn't list ${f}`);
-  for (const [, f] of agents.matchAll(/`((?:\.claude|docs)\/rules\/[^`*{}<>]+\.md)`/g)) if (read(f) === null) report("AGENTS.md", 0, `lists ${f}, which doesn't exist`);
+  for (const b of bullets) if (!REASON.test(b.text.trim())) report(MAIN, b.line, "rule without a reason at its end: *Why: …*");
+  for (const f of ruleFiles) if (!agents.includes(f)) report(MAIN, 0, `doesn't list ${f}`);
+  for (const [, f] of agents.matchAll(/`((?:\.claude|docs)\/rules\/[^`*{}<>]+\.md)`/g)) if (read(f) === null) report(MAIN, 0, `lists ${f}, which doesn't exist`);
 }
 if (RULE_FOLDERS.every((d) => ruleFiles.some((f) => f.startsWith(d)))) report("docs/rules", 0, "rules live in two folders: keep only one");
 for (const f of ruleFiles) if (!/^---\n[\s\S]*?^paths:/m.test(read(f))) report(f, 1, "needs `paths:` front matter naming the files it covers");
@@ -77,7 +79,8 @@ modes.forEach((t, i) => {
     if (r < min) report("DESIGN.md", 0, `${what}${modes.length > 1 ? ` (colour column ${i + 1})` : ""}: ${r.toFixed(2)}:1, needs ${min}:1`);
   };
   for (const name of ["--text", "--muted", "--primary", "--success", "--warning", "--danger"]) for (const bg of ["--bg", "--surface"]) need(t[name], t[bg], 4.5, `${name} on ${bg}`);
-  need("#ffffff", t["--primary-fill"], 4.5, "white on --primary-fill");
+  for (const bg of ["--bg", "--surface"]) need(t["--border-strong"], t[bg], 3, `--border-strong on ${bg}`);
+  need(t["--on-primary"] ?? "#ffffff", t["--primary-fill"], 4.5, `${t["--on-primary"] ? "--on-primary" : "white"} on --primary-fill`);
 });
 
 // 4. Secret files stay out of git.

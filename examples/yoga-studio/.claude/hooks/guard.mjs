@@ -24,7 +24,7 @@ const deny = (why) => {
   process.exit(0);
 };
 
-const SECRET = /(^|[\\/=@:])(\.env|\.dev\.vars)(\.[\w.-]+)?$/i;
+const SECRET = /(^|[\\/=@:])(\.env|\.dev\.vars)(\.[\w.*?-]+|[*?][\w.*?-]*)?$/i;
 const SAMPLE = /\.(example|sample|template|dist)$/i;
 const isSecret = (s) => SECRET.test(s) && !SAMPLE.test(s);
 
@@ -94,6 +94,11 @@ function currentBranch(cwd) {
   try { return execFileSync("git", ["branch", "--show-current"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; }
 }
 
+// An empty repository has no main to open a pull request against, so its very first push may create it.
+function firstPush(remote = "origin", cwd) {
+  try { return execFileSync("git", ["ls-remote", "--heads", remote], { cwd, encoding: "utf8", timeout: 6000, stdio: ["ignore", "pipe", "ignore"], env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } }).trim() === ""; } catch { return false; }
+}
+
 function checkGit(args, cwd) {
   let i = 0;
   while (i < args.length && args[i].startsWith("-")) {
@@ -115,16 +120,20 @@ function checkGit(args, cwd) {
       const isMain = (r) => /^(refs\/heads\/)?(main|master)$/.test(r);
       const targets = refs.map((r) => r.split(":").pop());
       const onMain = isMain(currentBranch(cwd));
-      if (targets.some(isMain) || flags.includes("--all") || (onMain && (!refs.length || targets.includes("HEAD"))))
+      const toMain = targets.some(isMain) || flags.includes("--all") || (onMain && (!refs.length || targets.includes("HEAD")));
+      if (toMain && !firstPush(plain[0], cwd))
         deny("Push a branch and open a pull request; main changes only by merge.");
     }
   }
   if (sub === "clean" && (short("x") || short("X"))) deny("git clean -x also deletes ignored files, including secret files.");
+  if (sub === "add" && (short("f") || flags.includes("--force")) && (short("A") || flags.includes("--all") || !plain.length || plain.some((p) => /^(\.|\*|.*\/)$/.test(p))))
+    deny("git add --force on a whole folder also adds ignored files, including secret files. Name the one file.");
   if (sub === "add" && plain.some(isSecret)) deny("Secret files never go into git. Put the names in .env.example instead.");
   if ((sub === "show" || sub === "diff") && plain.some(isSecret)) deny("Don't print secret files.");
 }
 
 function checkRemove(args) {
+  if (args.some(isSecret)) deny("Secret files can't be brought back from git. A person deletes them.");
   const recursive = args.some((a) => /^-[a-z]*r/i.test(a) || a === "--recursive");
   if (!recursive) return;
   const home = homedir().replace(/\\/g, "/").replace(/\/+$/, "");
@@ -163,7 +172,7 @@ function checkCommand(line, cwd, depth = 0) {
     }
     if (prog === "eval" && depth < 3) checkCommand(args.join(" "), cwd, depth + 1);
     if (prog === "git") checkGit(args, cwd);
-    if (prog === "rm" || prog === "remove-item") checkRemove(args);
+    if (["rm", "del", "erase", "unlink", "shred", "remove-item"].includes(prog)) checkRemove(args);
     if (SHOWS_FILES.has(prog)) {
       const files = args.filter(isSecret);
       const startsEmpty = prog === "cp" && files.length === 1 && files[0] === args.at(-1) && !existsSync(join(cwd, files[0]));

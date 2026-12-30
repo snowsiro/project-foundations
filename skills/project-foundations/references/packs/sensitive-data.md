@@ -3,6 +3,11 @@
 For body measurements (height, weight, sizes), health or fitness data, heart rate, location, children's
 data, and photos of people.
 
+Fit it to what the service is. If keeping the record *is* the service (a clinic's appointments), it lives on the
+server: leave out "keep it on the device" and "works without consent", and make the legal basis, who may see what
+and how long it is kept open questions for the person. If only the person uses it, the lines on logs, mock data
+and storage are enough.
+
 - **Ask for the least that works.** A range ("170–175 cm") is often enough instead of an exact value. Each field's reason is written in the PRD.
 - **Keep it on the device by default.** Store in the browser (localStorage/IndexedDB) and send to the server only what a feature needs, only when it needs it. *Why: data you never stored can't leak.*
 - **Explicit, separate consent** before storing it on the server, in plain words saying what is kept and for how long. The app works (in a reduced way) without consent.

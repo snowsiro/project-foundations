@@ -6,6 +6,7 @@ Live at: {{URL or "not yet"}}. Started {{date}}.
 ## My setup
 - Level: {{light / standard / strict}} ({{why, in a few words}})
 - Approves: {{name}}
+- {{strict: Reviews: {{name, not the one who wrote the change}}}}
 - Stack: {{chosen stack}}
 - Languages: {{languages}}
 - AI tools: {{tools}}
@@ -18,6 +19,7 @@ Live at: {{URL or "not yet"}}. Started {{date}}.
 - {{Other people and what they may decide. Anyone who gives input but can't approve says so.}}
 
 ## What exists
+<!-- Nothing built yet? Mark each line "planned", and commands with the plan step that creates them. Delete this comment. -->
 | Path | What | Code |
 |---|---|---|
 | {{/}} | {{public site}} | {{src/site/}} |
@@ -27,7 +29,7 @@ Live at: {{URL or "not yet"}}. Started {{date}}.
 ## Stack
 {{Chosen stack and the date and reason it was chosen. One line on what it is *not* (e.g. "not Firebase").}}
 - Run locally: `{{command}}`
-- Tests: `{{command}}` (CI runs the same on every pull request)
+- Tests: `{{command}}` {{standard, strict: (GitHub runs the same on every pull request)}}
 - Deploy: `{{npm run deploy}}` only.
 
 ## Read before you change
@@ -58,9 +60,9 @@ Working:
 - {{standard, strict: **New features start with a PRD** (`docs/prd/`), then a mock-up with fake data, then approval, then building. Bugs go straight to a fix. *Why: changing a page is cheaper than changing an app.*}}
 - **Check what already exists** before writing something new. *Why: two versions of the same thing drift apart.*
 - **Change only what the task needs.** Mention unrelated problems; don't fix them in passing. *Why: unrequested changes are the hardest to review.*
-- {{light: **Run the tests, then save to `main`.** Never force-push. *Why: main is the only copy that counts, so it has to work.*}}
+- {{light: **Run the tests (once there are any), then save to `main`.** Never force-push. *Why: main is the only copy that counts, so it has to work.*}}
 - {{standard, strict: **Branch → pull request → tests green → {{name}} merges → `{{deploy command}}`.** Never push to main, never force-push. *Why: a pull request is the one place to look before customers see it.*}}
-- {{standard, strict: **With each pull request, give {{name}} the link and say what to look at and which button merges it.** *Why: approving something you can't find isn't approving.*}}
+- {{standard, strict: **With each pull request, give {{name}} the link and say what to look at and which button merges it.** The first time, explain each step. *Why: approving something you can't find isn't approving.*}}
 - **Say "deployed" only after checking the live site.** *Why: a green deploy can still serve a broken page.*
 - {{payments: **Prices, refunds and payments are decided by {{name}}.** Ask. *Why: it's their money and their promise.*}}
 - **Help text and docs change together with the feature.** *Why: help that disagrees with the screen is a bug.*

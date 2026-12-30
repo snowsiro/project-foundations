@@ -23,7 +23,7 @@ rules still hold; check the platform's own documentation for the rest, and say t
 |---|---|---|
 | A shop | a hosted shop (Shopify, WooCommerce and similar) before building one | no database or payment code; `AGENTS.md` covers theme, content, prices and who may change them |
 | An app in the App Store / Play Store | a web app added to the home screen first; Expo (React Native) or Flutter if it needs the phone's hardware or the store | DESIGN.md in the platform's units, no CSS rules; releases go through store review, so "deploy" is a one-way door |
-| A full-stack framework they know (Next.js, Rails, Django, Laravel…) | that framework, on a host it supports | its own migrations replace `schema.sql` + `migrations/`; keep "additive only" |
+| A full-stack framework they know (Next.js, Rails, Django, Laravel…) | that framework, on a host it supports | its own migrations replace `schema.sql` + `migrations/`; keep "additive only". Check that the host fits the database: a SQLite file is lost on hosts without a permanent disk (most serverless ones), so use a hosted SQLite or Postgres there |
 | No code at all (site builders, spreadsheets) | the tool they have | only `AGENTS.md`, `DESIGN.md` and `open-items.md`; no rule files, no hooks |
 
 ## Lessons per stack

@@ -45,18 +45,19 @@ From what the person wrote and what you can see, infer before asking:
 - **Devices:** phone, tablet at a counter, desktop
 - **Languages** of the people who will use it (default: the language the person writes in)
 - **The AI tool:** the one you are running in. Ask about others only if the person mentioned more than one.
-- **Who approves:** the person you are talking to, unless they named someone else.
-- **Whether a project already exists:** look for existing files (`package.json`, `AGENTS.md`, `CLAUDE.md`, `DESIGN.md`, `README`). If it exists, go to step 6. If `AGENTS.md` has "My setup", go to "Changing it later" in `references/choices.md`.
+- **Who approves:** the person you are talking to, unless they named someone else. If you don't know their name, write "the owner" and add the name to the open questions.
+- **Whether a project already exists:** look for existing files (`package.json`, `AGENTS.md`, `CLAUDE.md`, `DESIGN.md`, `README`). If it exists, go to step 6. A bare starter (what `create-next-app` or similar leaves, nothing of their own yet) is a new project whose stack is already chosen: stay here. If `AGENTS.md` has "My setup", go to "Changing it later" in `references/choices.md`.
 - **Whether a shared rules source exists:** see the end of `references/choices.md`.
 
 ### 2. Ask at most four questions, in one message
 
 Start with one or two lines saying what you understood, so a wrong guess is caught now. Then ask, in the
-person's language and in plain words, each with a recommended answer:
-1. **How strict?** Light, standard or strict, one line each, and which you recommend for them (`references/choices.md`)
-2. **Name and colour?** Or "pick for me" (you then propose a colour that is readable)
-3. **What to build it with?** The comparison from `references/stacks.md`, short. Skip this if they named a stack. Never pick silently
-4. **Any default rules to drop or change?** The numbered list from `references/choices.md`
+person's language and in plain words, each with a recommended answer. Letter the questions, so that numbers always
+mean rules from the list:
+- **A. How strict?** (If they already said, confirm it instead of asking.) Light, standard or strict, one line each, and which you recommend for them (`references/choices.md`)
+- **B. Name and colour?** Or "pick for me" (you then propose a colour that is readable)
+- **C. What to build it with?** The comparison from `references/stacks.md`, short. Skip this if they named a stack. Never pick silently; "whatever is easiest" means your recommendation, with the reason
+- **D. Any default rules to drop or change?** The numbered list from `references/choices.md`
 
 End with: "If it all looks good, just answer 'as recommended'." That answer must be enough to finish.
 
@@ -81,7 +82,7 @@ Add each pack that applies (read it before writing):
 | `references/packs/ops-app.md` | Staff, owners or operators use it repeatedly, often on a tablet |
 | `references/packs/consumer.md` | Members of the public use it: sign-up, booking, browsing, recommendations |
 | `references/packs/recommendations.md` | It suggests products, content or choices, or earns from affiliate links |
-| `references/packs/sensitive-data.md` | Body measurements, health, location, children, photos of people |
+| `references/packs/sensitive-data.md` | Body measurements, health or fitness, location, children, photos of people |
 | `references/packs/ai-media.md` | It generates or edits images, video or voice |
 | `references/packs/payments.md` | Money changes hands |
 | `references/packs/i18n.md` | Two or more languages |
@@ -115,12 +116,19 @@ are kept only for that level or pack, without the marker. Rules to follow while 
   | `sensitive-data.md` | `packs/sensitive-data.md` | code that reads or stores those fields |
   | `ai-media.md` | `packs/ai-media.md` | generation code, prompts, reference art |
 
-  Skip a file whose area doesn't exist yet, and don't list it; the rest of `ops-app` and `consumer` (roles,
+  In a new project, write the files for the areas the first plan has, with the folders the chosen stack
+  normally uses. Skip an area it won't have (no database → no `database.md`), and don't list it. The rest of `ops-app` and `consumer` (roles,
   devices, confirmations) goes into `AGENTS.md` or the first plan.
-- **Claude Code extras.** Copy `templates/claude/` to `.claude/` as it is; nothing needs filling in. In
+- **Claude Code extras.** Copy `templates/claude/` to `.claude/` as it is; nothing needs filling in. (If they want
+  only the protection, leave out `session-start.mjs` and `post-edit-check.mjs` and their entries in `settings.json`.) In
   `hooks/guard.mjs` set `PROTECT_MAIN` for the level and add the project's own forbidden commands (for
   example the host's raw deploy command) to `EXTRA`. The hooks need Node: run `node --version`, and if it's
-  missing, say that the hooks stay off until Node is installed.
+  missing, say that the hooks stay off until Node is installed. Other tools (Codex, Cursor, Gemini) don't run
+  these hooks: if anyone on the project uses one, say that there the rules are only written, and offer the GitHub
+  ruleset from `references/choices.md`.
+- **Names for `.env.example`** come from the code (`process.env.…`) or the person, never from opening `.env`.
+- **Tests on GitHub** (standard, strict). Once there is a test command, copy `templates/test.yml` to
+  `.github/workflows/test.yml` and fill it in. Before that, make it part of the first plan.
 - **Same rule, same words.** When a rule appears in two files, copy it exactly. When it changes later,
   change it everywhere and rewrite the old line; don't append a second version below it.
 - **Concrete values, not adjectives.** `4.5:1 contrast`, `12px minimum`, `0.15s`, not "accessible" or "fast".
@@ -130,12 +138,13 @@ are kept only for that level or pack, without the marker. Rules to follow while 
 ### 5. Check before you hand over
 
 Run `node <this skill's folder>/scripts/check-foundations.mjs <project folder>` and fix what it reports. It
-checks placeholders, secrets, reasons, rule files that are missing or unlisted, and computes the contrast
+checks placeholders, secrets, reasons in `AGENTS.md`, rule files that are missing or unlisted, and computes the contrast
 of the colours in `DESIGN.md`. Without Node, go through the same points by hand and compute the contrast
 yourself (text 4.5:1, large text and icons 3:1). Then look at what a script can't see:
 - No real customer data or real people's details in any file.
 - "My setup" says what the person chose, and nothing they dropped came back.
 - Each pack you picked has its rule file (or its rules are in `AGENTS.md`).
+- Rules in the rule files that guard against something have their reason too.
 - The open questions list everything you didn't know.
 
 Then show the person, short and in plain words: what was set up, the packs, the open questions, and that
@@ -143,14 +152,27 @@ Then show the person, short and in plain words: what was set up, the packs, the 
 step after approval is a mock-up with fake data to try, not the real feature (at the light level: the
 smallest version that works).
 
+**Saving it.** Say where the files will go and wait for their yes; nothing reaches GitHub before that. That is a
+different yes from the one to the plan: ask for the save first, then for the plan, never both in one question. If git
+doesn't know who they are yet, set their name and GitHub's no-reply address for this project only.
+- **No repository on GitHub yet:** after their yes, `gh repo create <name> --private --source . --push`, or they
+  create it (github.com → + → New repository → Private) and give you the address.
+- **The repository is empty:** commit the setup files and push them to `main`. This first save is the one
+  exception to "never push to main": without a `main` there is nothing to open a pull request against
+  (`guard.mjs` allows exactly this one).
+- **It already has a `main`:** light saves to `main`; standard and strict open a pull request, their first one to
+  merge ("The first pull request" in `references/workflow.md`).
+
 ### 6. When the project already exists
 
-Read what is there first. Ask only the strictness question, and recommend the level that matches how they
-already work. Compare what exists against the core and the packs, then propose only what is missing
-or contradicts, as a numbered list: rule, reason, which file. They answer with the numbers they want. Never
+Read what is there first, and what they already said about how they want to work. Ask only the strictness question, and recommend the level that matches how they
+already work; if none does, take the nearest and write the difference ("light, and Pascal reviews afterwards"). Compare what exists against the core and the packs, then propose only what is missing
+or contradicts, as a list: rule, reason, which file, with the numbers from
+`references/choices.md` (letters for anything without a number there, such as `.gitignore` or the hooks). They answer with the numbers they want. Never
 overwrite an existing rule silently. Where an existing rule contradicts these defaults, say so and ask
 which one wins; recommend theirs unless it touches one of the four safety rules. Apply only what they accept,
-and add "My setup" to `AGENTS.md` (or to `CLAUDE.md`, if that is the file they use).
+and add "My setup" to `AGENTS.md` (or to `CLAUDE.md`, if that is the file they use). If the check then asks for a
+reason on a rule they wrote themselves, offer one; don't rewrite their rule.
 
 ## Defaults you can rely on
 

@@ -18,7 +18,8 @@ disagree, the code wins: fix this file in the same change. Use only the values h
 | `--surface` | `#ffffff` | cards, inputs | |
 | `--text` | `#1c1917` | text | 16.3:1 on `--bg` |
 | `--muted` | `#57534e` | secondary text | 7.1:1 on `--bg` |
-| `--border` | `#e7e5e4` | lines | |
+| `--border` | `#e7e5e4` | lines that only decorate | |
+| `--border-strong` | `#8a847e` | outline of inputs | 3.4:1 on `--bg` |
 | `--primary` | `#0f766e` | links, icons, selected tab | 5.1:1 on `--bg`, 5.5:1 on white |
 | `--primary-fill` | `#0f766e` | buttons with white text | white on it 5.5:1 |
 | `--success` | `#15803d` | attended, paid | 4.7:1 on `--bg` |

@@ -10,6 +10,7 @@ disagree, the code wins: fix this file in the same change. Use only the values h
 | `--surface` | `#ffffff` | cards | |
 | `--text` | `#2a211b` | text | 14.9:1 on `--bg` |
 | `--muted` | `#6b5d52` | times, amounts | 6.0:1 on `--bg` |
+| `--border-strong` | `#8a7d72` | outline of inputs | 3.8:1 on `--bg` |
 | `--primary` | `#9a3412` | links, icons | 6.9:1 on `--bg` |
 | `--primary-fill` | `#9a3412` | buttons with white text | white on it 7.3:1 |
 

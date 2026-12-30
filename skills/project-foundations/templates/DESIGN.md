@@ -18,9 +18,11 @@ fix this file in the same change. Use only the values here; don't invent new col
 | `--surface` | {{#ffffff}} | {{#1f1f1f}} | cards, inputs | |
 | `--text` | {{#1a1a1a}} | {{#ededed}} | text | {{16:1 on --surface}} |
 | `--muted` | {{#666a73}} | {{#a1a1aa}} | secondary text | {{≥ 4.5:1 on --bg and --surface}} |
-| `--border` | {{#e5e7eb}} | {{#2e2e2e}} | lines | |
+| `--border` | {{#e5e7eb}} | {{#2e2e2e}} | lines that only decorate | |
+| `--border-strong` | {{#80858f}} | {{#7a7a7a}} | outline of inputs and other controls | {{≥ 3:1 on --bg and --surface}} |
 | `--primary` | {{brand}} | {{lighter brand}} | links, icons, selection, brand text | {{≥ 4.5:1}} |
-| `--primary-fill` | {{deep brand}} | {{same}} | backgrounds under white text | {{white on it ≥ 4.5:1}} |
+| `--primary-fill` | {{deep brand}} | {{same}} | filled buttons | |
+| `--on-primary` | {{#ffffff, or near-black on a bright brand}} | {{same}} | text on `--primary-fill` | {{≥ 4.5:1 on it}} |
 | `--success` / `--warning` / `--danger` | {{…}} | {{…}} | states | {{…}} |
 
 - {{Rules for the brand colour: one filled primary button per group; not for body text.}}

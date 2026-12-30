@@ -1,3 +1,4 @@
+<!-- For the assistant setting this up: delete the lines for rules the person dropped and areas the project doesn't have. Then delete this comment. -->
 ## What
 
 <!-- What changed and why, in a few lines. Link the PRD or issue. -->
