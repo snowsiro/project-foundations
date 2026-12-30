@@ -20,19 +20,19 @@ phone first.
 
 | Question | Answer |
 |---|---|
-| 이름과 브랜드 색? | "책마당", 초록 |
-| 언어? | 한국어만 |
-| 승인하는 사람? | 나(서연) |
-| 스택? (비교표를 보여 줌) | C. 정적 사이트 + Supabase |
-| 신청할 때 받을 정보? | 이름(별명 가능), 연락용 이메일 |
-| 쓰는 AI 도구? | Codex (그래서 `.claude/` 파일 없음) |
+| 얼마나 꼼꼼하게? (추천: 보통, 모르는 사람의 이메일을 받으니까) | 추천대로 |
+| 이름과 색? | "책마당", 초록 |
+| 무엇으로 만들까? (비교표를 보여 줌) | C. 정적 사이트 + Supabase |
+| 빼거나 바꿀 기본 규칙? | 없음 |
+
+Not asked, because the skill could tell: the language (Korean), who approves (서연, the person talking), the
+AI tool (Codex, so there are no `.claude/` files). What to ask at sign-up is a decision of the plan, so it is
+there (name or nickname, e-mail).
 
 Note what the skill did with the colour: a bright green (`#16a34a`) is only 3.3:1 on white, so
 `DESIGN.md` uses a deeper green for text and buttons and says why.
 
 Files produced: [`AGENTS.md`](AGENTS.md), [`DESIGN.md`](DESIGN.md), [`docs/rules/`](docs/rules/),
 [`docs/prd/0001-meeting-signup.md`](docs/prd/0001-meeting-signup.md), [`FACTS.md`](FACTS.md),
-[`open-items.md`](open-items.md). For length, `screens.md` and `database.md` are left out of
-`docs/rules/`; the yoga example shows what they look like. Rules live in `docs/rules/` (not
-`.claude/rules/`) and there is no `.claude/` folder, because the person uses Codex. The two pack files
-are `recommendations.md` and `ai-media.md` (posters).
+[`open-items.md`](open-items.md). Rules live in `docs/rules/` (not `.claude/rules/`) and there is no
+`.claude/` folder, because the person uses Codex.

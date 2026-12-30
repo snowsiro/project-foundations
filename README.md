@@ -1,6 +1,6 @@
 # project-foundations
 
-**Describe what you want to build. Get the rules that keep it consistent and safe from day one.**
+**Describe what you want to build. Get the rules that keep it consistent and safe from day one, as strict or as light as you like.**
 
 [한국어](README.ko.md)
 
@@ -12,10 +12,10 @@ others that read `SKILL.md`). Before any code is written, it turns one paragraph
 
 into the files every later AI session reads:
 
-- `AGENTS.md`: the project, the people who approve things, the stack, and the rules that always apply
+- `AGENTS.md`: the project, **your setup** (what you chose), the people who approve things, the stack, and the rules that always apply
 - `DESIGN.md`: colour tokens with checked contrast, type, icons, motion, layout
 - rule files, one per area (screens, server, database, tests) and one per pack (languages, payments…), each read only when its files are touched: in `.claude/rules/` for Claude Code, `docs/rules/` otherwise
-- for Claude Code: `.claude/settings.json` and hooks that keep secret files unreadable, check syntax after each edit, and refuse force-push or pushing to main
+- for Claude Code: `.claude/settings.json` and hooks that keep secret files unreadable, check syntax after each edit, and refuse force-push or pushing to main (they need Node, and also run on Windows)
 - `docs/prd/0001-….md`: the first feature's plan, with open questions instead of guesses
 - a pull-request template, an `open-items.md` decision log, and settings that keep secrets out of reach
 
@@ -31,9 +31,17 @@ went wrong without it, and every rule carries its reason, so you can decide when
 ## How it works
 
 1. **Reads your description** and works out who uses it, what data it holds, whether money or AI images are involved.
-2. **Asks at most seven questions** it can't answer itself, each with a recommended answer.
-3. **Shows a stack comparison** and lets you choose (no hidden default).
-4. **Adds the core rules** every project gets, plus the packs your project needs:
+2. **Asks four questions**, each with a recommended answer: how strict, name and colour, what to build it with, and which default rules to drop or change. Answering "as recommended" is enough. (Money or several languages add one question each.)
+3. **Sets the level you picked:**
+
+   | | Light | Standard | Strict |
+   |---|---|---|---|
+   | Fits | one person, practice or private | real customers use it | a team, money or sensitive data |
+   | Before building | one paragraph | one page and a mock-up | the same, every question answered |
+   | A change lands | straight on `main` | pull request, tests | pull request, tests, named approver |
+
+   Four safety rules are in every level: no secret values written down, a go-ahead before anything that can't be undone, approval only from a person, no real customer data in files.
+4. **Adds the core rules** you kept, plus the packs your project needs:
 
    | Pack | For |
    |---|---|
@@ -49,7 +57,15 @@ went wrong without it, and every rule carries its reason, so you can decide when
 
 On an existing project it only proposes what's missing and never overwrites your rules.
 
+**Changed your mind?** Say "change my setup" ("make it lighter", "we have staff now"). It shows which lines
+would change, and leaves the rules you wrote yourself alone.
+
+If you use several AI tools, [shared-ai-rules](https://github.com/snowsiro/shared-ai-rules) keeps one set of
+rules for all of them; this skill then points to it instead of repeating it.
+
 ## Install
+
+You need a GitHub account and git. The check script and the Claude Code hooks need [Node](https://nodejs.org) 20 or newer.
 
 With the [skills CLI](https://github.com/vercel-labs/skills), for whichever agents you use:
 
@@ -76,18 +92,21 @@ In an empty folder (or an existing project), tell your AI what you want to build
 
 The skill picks itself up from a description like that. You can also name it: "use project-foundations".
 
-See [`examples/`](examples/) for what it produced for two very different ideas.
+See [`examples/`](examples/) for what it produced for three very different ideas: a yoga studio (standard, Claude Code), a book club (standard, Codex, in Korean) and a family recipe page (light, Cursor).
 
 ## What's inside
 
 ```
 skills/project-foundations/
   SKILL.md              the steps the AI follows
+  references/choices.md levels, the rules you can drop or change, changing your setup later
   references/           core rules: design, security & privacy, data, workflow, stack comparison
   references/packs/     rules added only when they apply
   templates/            AGENTS.md, DESIGN.md, PRD, PR template, open items, rule file
   templates/claude/     Claude Code settings and hooks (session setup, syntax check, command guard)
-examples/               output for two sample ideas
+  scripts/              checks the written files: reasons, missing files, secrets, colour contrast
+examples/               output for three sample ideas
+tests/                  npm test: the hooks, the check and the examples
 ```
 
 ## Contributing

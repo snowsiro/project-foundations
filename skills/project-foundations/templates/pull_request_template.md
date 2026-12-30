@@ -18,4 +18,5 @@
 - [ ] Help text and docs updated (or not needed)
 - [ ] No secret values, real customer data or private links
 - [ ] Database change: `schema.sql` and a new migration, additive only
+- [ ] {{strict: Approved by {{name}} (their own approval on this pull request)}}
 - [ ] Screens: variables only, contrast checked, no sideways scroll at 320px

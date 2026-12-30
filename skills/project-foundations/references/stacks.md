@@ -1,7 +1,8 @@
 # Choosing a stack
 
-There is no default. Show the person this table, recommend one row with a one-line reason tied to their
-description, and let them choose. Free-tier limits change: check the provider's current pricing page
+There is no default. **If the person already has a stack, use it** and skip the table: read its current
+documentation and write its commands into `AGENTS.md`. Otherwise show this table in plain words, recommend
+one with a one-line reason tied to their description, and let them choose. Free-tier limits change: check the provider's current pricing page
 before promising anything.
 
 | | A. Edge worker + SQLite | B. Hosted Postgres + Node server | C. Static site + hosted Postgres |
@@ -12,6 +13,18 @@ before promising anything.
 | Login | Build it (phone/email + password, OAuth) or add a provider | Supabase Auth or your own | Supabase Auth |
 | Watch out for | SQLite limits (one writer, no long transactions); test with the real Workers runtime | Paid plan needed for always-on; in-memory state breaks with 2+ instances | Every table needs row-level security, because the browser talks to the database directly |
 | Tests | Vitest with the Workers pool, in-memory D1 | `node --test` or Vitest against a test database | Mostly browser tests; policies tested with SQL |
+
+## When none of these fit
+
+These rules were learned on the three stacks above. For the ones below, the design, security and workflow
+rules still hold; check the platform's own documentation for the rest, and say that you did.
+
+| They want | Look at | What changes in the files |
+|---|---|---|
+| A shop | a hosted shop (Shopify, WooCommerce and similar) before building one | no database or payment code; `AGENTS.md` covers theme, content, prices and who may change them |
+| An app in the App Store / Play Store | a web app added to the home screen first; Expo (React Native) or Flutter if it needs the phone's hardware or the store | DESIGN.md in the platform's units, no CSS rules; releases go through store review, so "deploy" is a one-way door |
+| A full-stack framework they know (Next.js, Rails, Django, Laravel…) | that framework, on a host it supports | its own migrations replace `schema.sql` + `migrations/`; keep "additive only" |
+| No code at all (site builders, spreadsheets) | the tool they have | only `AGENTS.md`, `DESIGN.md` and `open-items.md`; no rule files, no hooks |
 
 ## Lessons per stack
 

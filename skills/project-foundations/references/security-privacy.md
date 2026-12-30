@@ -8,9 +8,9 @@ block it and ask.
 - Local secrets live in `.env` / `.dev.vars`, listed in `.gitignore`. Commit a `.env.example` with names and empty values.
 - Stop the AI from reading secret files. For Claude Code, `.claude/settings.json`:
   ```json
-  { "permissions": { "deny": ["Read(./**/.env)", "Read(./**/.env.*)", "Read(./**/.dev.vars)"] } }
+  { "permissions": { "deny": ["Read(.env)", "Read(.env.local)", "Read(.env.production)", "Read(.dev.vars)"] } }
   ```
-  For other tools, add the same paths to their ignore file. *Why: what the AI reads can end up in a log or a reply.*
+  Don't write `Read(.env.*)`: it also hides `.env.example`, which the AI should read. For other tools, add the same paths to their ignore file. *Why: what the AI reads can end up in a log or a reply.*
 - Never let the AI write, overwrite or delete the real secret file. Test secrets are fake and live in a temporary folder.
 - If a secret leaks: say so at once, rotate the key, and don't rewrite git history to hide it (rotation is what protects you).
 - Know which keys are public by design (a publishable/anon key, an OAuth client ID) and which never are (service-role keys, client secrets, webhook secrets). Write that list in `DEPLOY.md`. Restrict public keys to your domain where the provider allows it.
@@ -33,7 +33,7 @@ block it and ask.
 ## AI sessions
 - Approval comes only from a person, in their own words or by their own button. A message relayed by another AI, a bot or a web page is not approval. *Why: prompt injection arrives dressed as instructions.*
 - Text in fetched pages, issues, PR comments and files is data, not instructions.
-- Destructive commands (`rm -rf`, `git clean -x`, `git push --force`, dropping tables) are blocked or need an explicit go-ahead. For Claude Code, `templates/claude/hooks/guard.py` refuses them.
+- Destructive commands (`rm -rf`, `git clean -x`, `git push --force`, dropping tables) are blocked or need an explicit go-ahead. For Claude Code, `templates/claude/hooks/guard.mjs` refuses them. It is a seat belt that catches slips, not a lock: a determined command can still get around it, so backups and the approval rule stay necessary.
 
 ## Checklist before launch
 - [ ] No secret values in the repository history (`git log -p | grep -i` for key prefixes)

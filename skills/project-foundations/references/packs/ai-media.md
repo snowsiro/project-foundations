@@ -1,6 +1,6 @@
 # Pack: AI-generated images, video and voice
 
-For apps that generate pictures (posters, product shots in a setting, illustrations), illustrations, product shots, video or voice.
+For apps that generate pictures (posters, illustrations, product shots), video or voice.
 
 - **Generate on a fixed base you own.** Keep reference sheets (a style board, a layout grid, base characters if any) in the project and always edit on top of them. Never put another artist's work, another service's name or a real person in the prompt or reference. *Why: consistency comes from the base, not from the prompt, and borrowed references carry rights you don't have.*
 - **A label for every generated asset:** tool, model, prompt, base used, date, who reviewed it. Keep it next to the file or in a manifest.

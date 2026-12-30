@@ -1,6 +1,7 @@
 # How changes are made (core, every project)
 
-Most of this goes into `AGENTS.md` because it applies to every change.
+Most of this goes into `AGENTS.md` because it applies to every change. This is the *standard* level;
+`choices.md` says what changes at *light* and *strict*, and which rules the person can drop.
 
 ## Before building
 - **New features and big changes start with a PRD** (`templates/PRD.md`): problem, success criteria, scope (and what is *not* in scope), constraints, plan, open questions; later "decided" and "changed while building". Bugs and small fixes go straight to a pull request.
@@ -23,7 +24,7 @@ Most of this goes into `AGENTS.md` because it applies to every change.
 - Screen tests (Playwright) log in as each role with fake data, open every tab, and fail on console errors, 5xx responses, endless spinners and sideways scroll at 390px. They walk one full main flow end to end (e.g. request → accept → complete) and check that the numbers on each role's screen agree.
 - Tests pin the clock to a fixed date.
 - Expensive CI jobs (screen tests) run on a label, once, just before merge. *Why: CI minutes on private repos are limited.*
-- For Claude Code, `templates/claude/` sets this up: a `SessionStart` hook that installs packages, a `PostToolUse` hook that syntax-checks an edited file in under a second, and a `PreToolUse` guard that refuses force-push, pushing to main, `git clean -x`, dropping tables and printing secret files.
+- For Claude Code, `templates/claude/` sets this up: a `SessionStart` hook that installs packages, a `PostToolUse` hook that syntax-checks an edited file (JavaScript, JSON, Python; TypeScript and JSX with the project's own compiler), and a `PreToolUse` guard that refuses force-push, pushing to main, `git clean -x`, dropping tables and opening secret files. They need Node, not bash or Python, so they also run on Windows.
 
 ## Merging and deploying
 - Order: branch → push → pull request → tests green → "Merge and deploy #N?" → approval → merge → deploy.
@@ -31,6 +32,15 @@ Most of this goes into `AGENTS.md` because it applies to every change.
 - **Deploy is one command** (`npm run deploy`) that: checks it is on an up-to-date `main` with no uncommitted files → runs the tests → builds → applies migrations → deploys → checks the live site → rolls back the code automatically if the check fails. Nobody runs the host's deploy or migration commands by hand.
 - Say "deployed" only after checking the change on the live site.
 - Hosts that deploy from git: deploy only commits whose CI passed.
+
+## The first pull request
+Many people have a GitHub account and have never merged anything. With the first pull request, give the link and say, in their language:
+1. Open the link. The description says what changed and how to try it.
+2. "Files changed" shows every line, green is new, red is gone. You don't need to read code; look for anything you didn't ask for.
+3. At the bottom, a green check means the tests passed. A red cross: don't merge, tell me.
+4. Happy? Press the green merge button and confirm. Not happy? Tell me here what to change; nothing is live yet.
+
+After that, the link plus one line on what to look at is enough.
 
 ## Irreversible steps
 Deleting, overwriting, bulk changes, sending messages or emails in someone's name, spending money, and making anything public: show the plan and what cannot be undone, then wait for an explicit "go".
